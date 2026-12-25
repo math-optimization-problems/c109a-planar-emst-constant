@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound 683/1000 for the Planar Euclidean Minimum Spanning Tree Constant"
+  description: >-
+    Lean 4.36.0 + Mathlib v4.36.0 formalization of the upper bound
+    C_109a <= 683/1000 = 0.683 for the planar Euclidean minimum spanning tree
+    constant (teorth/optimizationproblems constant 109a). This improves on
+    Gilbert's 1965 unstarred bound 1/sqrt(2) (~0.7071), though it remains weaker
+    than the three 2026 computer-assisted starred upper bounds in the live 109a
+    table (down to 0.6573556*). Emst109.c109a_emst_upper_bound proves
+    limsup (fun n => expectedMSTLength n / sqrt n) atTop <= 683/1000 via
+    Kruskal's threshold-graph integral bound, an independent finite-n one-move
+    exclusion argument over 180 disjoint axis-aligned cells on a 4096 x 4096
+    grid with vertical probe strips, dominated convergence to the Gaussian
+    integral, and a 160-slice integer quadrature certificate checked via
+    decide +kernel.
+  authors:
+    - "G. Du"
+  license: "MIT"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CO"
+    - "math.OC"
+  msc2020:
+    - "60D05"
+    - "05C05"
+    - "65G20"
+
+sources:
+  - title: "Random Minimal Trees"
+    authors:
+      - "E. N. Gilbert"
+    id: "doi:10.1137/0113021"
+    type: "paper"
+    location: "Journal of the Society for Industrial and Applied Mathematics 13(2) (1965), 376-387"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Classical upper bound 1/sqrt(2) for the planar Euclidean minimum spanning tree constant."
+  - title: "The Minimum Spanning Tree Constant in Geometrical Probability and Under the Independent Model: A Unified Approach"
+    authors:
+      - "Florin Avram"
+      - "Dimitris Bertsimas"
+    id: "doi:10.1214/aoap/1177005773"
+    type: "paper"
+    location: "The Annals of Applied Probability 2(1) (1992), 113-130"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background on Kruskal threshold-graph representations and local exclusion bounds for the Euclidean MST constant."
+  - title: "Growth Rates of Euclidean Minimal Spanning Trees with Power Weighted Edges"
+    authors:
+      - "J. Michael Steele"
+    id: "doi:10.1214/aop/1176991596"
+    type: "paper"
+    location: "The Annals of Probability 16(4) (1988), 1767-1787"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Establishes convergence of the scaled expected Euclidean MST length."
+  - title: "Independent one-move leftmost-vertex exclusion upper bound for C_109a"
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    relationship: "other"
+    note: "Self-contained proof formalized here in Lean 4.36.0; independent of the 2026 starred entries below."
+  - title: "Planar Euclidean MST upper bound (< 0.66387*)"
+    authors:
+      - "L. Eriksson"
+    id: "https://airr.science/papers/ARR-2026-136SKJ4K1M8V7AMG/"
+    type: "paper"
+    location: "https://airr.science/papers/ARR-2026-136SKJ4K1M8V7AMG/"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "22 Dec 2026 starred entry [Eri2026-109a] (< 0.66387*); stronger than 683/1000. Its Bounds.lean checks arithmetic steps given searched values."
+  - title: "euclidean-mst-constant (0.6595027*)"
+    authors:
+      - "M. Gupta"
+    id: "https://github.com/mnn31/euclidean-mst-constant/tree/cec7c2d520d73d118bd7d93919cf36b920e7104b"
+    type: "other"
+    location: "https://github.com/mnn31/euclidean-mst-constant/tree/cec7c2d520d73d118bd7d93919cf36b920e7104b"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "24-25 Dec 2026 starred entry [Gup2026-109a] (0.6595027*); stronger than 683/1000."
+  - title: "euclidean-mst-constant upper2 (0.6573556*)"
+    authors:
+      - "M. Gupta"
+    id: "https://github.com/mnn31/euclidean-mst-constant/tree/85e748f7f5c3039d821d0ae9b88b0499426d18b5/upper2"
+    type: "other"
+    location: "https://github.com/mnn31/euclidean-mst-constant/tree/85e748f7f5c3039d821d0ae9b88b0499426d18b5/upper2"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "25 Dec 2026 starred entry [Gup2026-109a-upper2] (0.6573556*); stronger than 683/1000."
+  - title: "Optimization Problems: Constant 109a (The Planar Euclidean Minimum Spanning Tree Constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/109a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/109a.md"
+    relationship: "background"
+    note: "Public problem table cataloging bounds on the planar Euclidean MST constant C_109a."
+
+related_formalizations:
+  - id: "https://airr.science/papers/ARR-2026-136SKJ4K1M8V7AMG/"
+    relationship: "independent"
+    note: "L. Eriksson ([Eri2026-109a], 22 Dec 2026) includes a Lean 4 Bounds.lean verifying arithmetic steps given searched values; this package independently formalizes the probability argument (Kruskal and one-move exclusion limit) and finite grid certificate in Lean 4.36.0."
+
+status:
+  scope: >-
+    Formal proof of Emst109.c109a_emst_upper_bound in Lean 4.36.0 and Mathlib
+    v4.36.0; Solution.lean and its dependencies contain zero sorry and zero
+    native_decide (Challenge.lean retains a placeholder sorry for Comparator).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Emst109.c109a_emst_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Prepared with AI assistance. Offline numerical generation produced the
+        180 disjoint grid cells, vertical probe strip tables, and 160 quadrature
+        slice totals under Emst109/CertData.lean; cell validity, disjointness,
+        ordering, and all slice sums are verified inside the Lean 4.36.0 kernel
+        via decide +kernel alongside formalized Kruskal, probability, and
+        analytic soundness proofs.
+
+fidelity:
+  divergences: >-
+    Challenge.lean states the asymptotic upper bound as limsup of
+    expectedMSTLength n / sqrt n as n tends to infinity for n i.i.d. uniform
+    points in [0, 1]^2, which equals the constant C_109a by Steele's limit
+    theorem (doi:10.1214/aop/1176991596).
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."
+
+alignment:
+  namespace: "Emst109"
+  statements:
+    - source: "Planar EMST constant upper bound (limsup E[MST_n]/sqrt(n) <= 683/1000)"
+      lean: "Emst109.c109a_emst_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves limsup (fun n => expectedMSTLength n / Real.sqrt n) atTop <= 683 / 1000."
+    - source: "Kruskal threshold-graph component bound"
+      lean: "Emst109.Kruskal.mstLength_le_sum_integral_leftmost"
+      module: "Emst109.Kruskal"
+      status: "proved"
+      note: "Bounds mstLength by the sum of integrals of leftmost-vertex indicators."
+    - source: "Finite-n one-move exclusion limit bound"
+      lean: "Emst109.ProbBound.limsup_expectedMSTLength_div_sqrt_le"
+      module: "Emst109.ProbBound"
+      status: "proved"
+      note: "Passes from finite n to the split Gaussian integral bound via dominated convergence."
+    - source: "Certified quadrature and Gaussian tail bound"
+      lean: "Emst109.AnalyticSound.certified_split_le"
+      module: "Emst109.AnalyticSound"
+      status: "proved"
+      note: "Certifies the split Gaussian integral <= 683 / 1000 from 180 cells and 160 slices."
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0.
