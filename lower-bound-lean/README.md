@@ -45,4 +45,4 @@ Prepared with AI assistance.
 
 ## License
 
-Copyright (c) 2026 G. Du. Licensed under the Apache License, Version 2.0 (`Apache-2.0`); see `../LICENSE`.
+Copyright (c) 2026 G. Du. Licensed under the MIT License (`MIT`); see `../LICENSE`.
