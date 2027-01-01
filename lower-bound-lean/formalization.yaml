@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Planar Euclidean Minimum Spanning Tree Constant: Lower Bound C_109a >= 6293/10000"
+  description: >-
+    Lean 4.36.0 / Mathlib v4.36.0 formalization proving the rational lower bound
+    C_109a >= 6293/10000 (= 0.6293) for the planar Euclidean minimum spanning tree
+    constant (constant 109a in optimizationproblems) via Toussaint's (1980)
+    empty-lens EMST-in-RNG cycle property, a 2D lens area lower bound in polar
+    coordinates, and a 9th-order alternating Taylor bound. This exceeds the
+    prior lower bounds 0.6008 (Avram and Bertsimas, 1992) and 0.6289
+    (Draganov et al., 2025, arXiv:2510.23373), while remaining below tighter
+    unrefereed computer-assisted lower bounds (0.64205 up to 0.644816535138)
+    recorded in teorth/optimizationproblems (constants/109a.md).
+  authors:
+    - "G. Du"
+  responsible_maintainers:
+    - "G. Du"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.MG"
+  msc2020:
+    - "60D05"
+    - "05C05"
+
+sources:
+  - title: "Optimization problems: constant 109a (Planar Euclidean minimum spanning tree constant)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/109a.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/109a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem statement and definition of constant 109a."
+  - title: "Growth Rates of Euclidean Minimal Spanning Trees with Power Weighted Edges"
+    authors:
+      - "J. M. Steele"
+    id: "doi:10.1214/aop/1176991596"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Existence of the limiting planar Euclidean minimum spanning tree constant."
+  - title: "Original proof: empty-lens integral and alternating Taylor lower bound C_109a >= 6293/10000"
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "First presentation of this Lean 4.36.0 finite-n empty-lens integral bound with R_0 = 111/100 and 9th-order alternating Taylor estimate yielding C_109a >= 6293/10000, using Toussaint's classical EMST-in-RNG empty-lens property."
+  - title: "The relative neighbourhood graph of a finite planar set"
+    authors:
+      - "G. T. Toussaint"
+    id: "doi:10.1016/0031-3203(80)90066-7"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Classical EMST-in-RNG inclusion (every edge of a planar Euclidean MST has an empty open lens), Pattern Recognition 12(4), 261-268 (1980); used as a supporting deterministic lemma in the proof."
+  - title: "The Minimum Spanning Tree Constant in Geometrical Probability and Under the Independent Model: A Unified Approach"
+    authors:
+      - "F. Avram"
+      - "D. Bertsimas"
+    id: "doi:10.1214/aoap/1177005773"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Published unstarred lower bound 0.6008 obtained via a threshold-component connected-component series expansion (not via empty-lens edge exclusion)."
+  - title: "Expected length of the Euclidean minimum spanning tree and 1-norms of chromatic persistence diagrams in the plane"
+    authors:
+      - "O. Draganov"
+      - "H. Edelsbrunner"
+      - "S. Rosenmeier"
+      - "M. Saghafian"
+    id: "arXiv:2510.23373"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unstarred lower bound 0.6289 in the problem catalog, proved via chromatic persistent homology and 2-coloured point sets (Theorem 3.1)."
+  - title: "Two-sided bounds for the planar Euclidean minimum spanning tree constant"
+    authors:
+      - "L. Eriksson"
+    id: "https://airr.science/papers/ARR-2026-136SKJ4K1M8V7AMG/"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed computer-assisted lower bound > 0.64205 listed in teorth/optimizationproblems (constants/109a.md), stronger than the 0.6293 bound proved here."
+  - title: "A second starting point for short paths in the planar Euclidean MST problem"
+    authors:
+      - "Hazenix project"
+    id: "https://github.com/Hazenix/planar-emst-lower-bound/tree/ac94f3106e81cd9c63ee21ea75f843439e5bc32e/addendum"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed computer-assisted lower bound 0.644816535138 listed in teorth/optimizationproblems (constants/109a.md), the strongest catalog lower bound as of 30 Dec 2026."
+
+fidelity:
+  divergences:
+    - "Defines C_109a^LB directly as liminf_{n -> infinity} E[L_MST(X_1, ..., X_n)] / sqrt(n) for finite i.i.d. uniform point configurations in [0, 1]^2, without formalizing Steele's limit existence theorem (which equates liminf with the limit)."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "Lean 4.36.0 formalization and tactic proof drafting for the finite-n empty-lens lower bound, 2D lens area calculation, and alternating Taylor bound."
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."
+
+status:
+  scope: >-
+    Proves EMST2DLB.c109a_ge_bound in Lean 4.36.0 with Mathlib v4.36.0.
+    The only sorry stub is the comparator placeholder in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "EMST2DLB.c109a_ge_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+alignment:
+  mode: "full"
+  namespace: "EMST2DLB"
+  statements:
+    - source: "optimizationproblems constant 109a, lower bound on the planar Euclidean minimum spanning tree constant"
+      lean: "EMST2DLB.c109a_ge_bound"
+      module: "Solution"
+      status: "proved"
